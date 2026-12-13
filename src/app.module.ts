@@ -4,6 +4,8 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { MoviesModule } from './movies/movies.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
+import { AiModule } from './ai/ai.module';
+import { AppService } from './app.service';
 
 @Module({
   imports: [
@@ -11,12 +13,14 @@ import { AuthModule } from './auth/auth.module';
     PrismaModule,
     MoviesModule,
     AuthModule,
+    AiModule,
   ],
   providers: [
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
     },
+    AppService,
   ],
 })
 export class AppModule {}
